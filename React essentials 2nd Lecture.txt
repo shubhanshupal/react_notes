@@ -1,0 +1,178 @@
+React essentials 2nd Lecture
+
+--> jsx is very similar to HTML but with superpowers (we can write sum logics here).
+
+<h1>hello {2+2}</h1>
+
+ye jo <h1> tag hai vo basically h1 tag nahi hai vo convert hota hai something react.createElement me
+
+
+output will be hello 4.
+
+
+
+
+Managing state and understanding the state hook lecture 5th
+-----------------------------------------------------------------
+
+State
+-----
+
+State ek data hota hai, React is data ko dheyan me rakhta hai jab bhi ye data change hota hai, react page ko update karta hai.
+
+state koi bhi data ho sakta hai, jaise ki score = 0
+
+eg:-
+    useState(0) ye hame data dega 0
+
+
+react me agar hum data dete hai bina useState ke or vo future me change hota hai to react ko pata nahi chalega or realtime pe react page update nahi karega.
+
+
+assume:-
+
+   maan lete hai hamare game me score by default 0 se suru hota hai and future mein wo score badhega by 10 aur humko page pe show bhi karne hai jab score badhe, to us case mein hamara score variable ek state mein rakhna jaruri hai, kyuki react sirf use change karta hai jo state mein hota hai.
+
+
+
+eg 1:{/example to reverse the value from true to false on click of change button.
+
+	import React, { useState } from "react";
+
+
+        function App(){
+          const [ans,func] = useState(true);
+          return (
+            <div>
+                <div>{ans.toString()}</div>
+                <div><button className="p-[2px] rounded border-1" onClick={()=>func(!ans)}>change</button></div>
+            </div>
+          )
+    
+        }
+   
+        export default App;
+
+
+}
+
+
+eg 2:{//example to increase useState value to +2
+
+	function App(){
+           const [val,setVal] = useState(12);
+           return (
+              <div>
+                <div>{val}</div>
+                <div><button className="p-[2px] rounded border-1" onClick={()=>setVal((prev)=>prev+2)}>change</button></div>
+                </div>
+           )
+    
+         }
+
+        export default App;
+
+}
+
+eg 3:{example to change the value of object on every click from true to false and false to true.
+
+	function App(){
+  	  const [val,setVal] = useState({name:"shubhanshu",banned:false});
+ 	  return (
+    	    <div>
+              <div>Name :{val.name}</div>
+              <div>banned :{val.banned.toString()}</div>
+              <div><button className="p-[2px] rounded border-1" onClick={()=>setVal({...val, banned: !val.banned})}>change</button></div>
+          </div>
+          )
+    
+}
+
+export default App;
+
+}
+
+
+eg 4:{//code to remove last index value onclick of change button
+
+          function App(){
+          // return<Card/>;
+          const [val,setVal] = useState([1,2,3,4,5,6,7,8]);
+          return (
+            <div>
+              <div><h1>{val}</h1></div>
+              <div><button className="p-[2px] rounded border-1" onClick={()=>setVal(()=>{
+                return val.filter((item,index)=>index != val.length-1)
+              })}>change</button></div>
+            </div>
+          )
+            
+        }
+
+        export default App;
+}
+
+eg 5:{//code to remove 2nd index value onclick of change button
+
+          function App(){
+          // return<Card/>;
+          const [val,setVal] = useState([1,2,3,4,5,6,7,8]);
+          return (
+            <div>
+              <div><h1>{val}</h1></div>
+              <div><button className="p-[2px] rounded border-1" onClick={()=>setVal(()=>{
+                return val.filter((item,index)=>index != 2)
+              })}>change</button></div>
+            </div>
+          )
+            
+        }
+
+        export default App;
+}
+
+
+eg 6:{//code to remove elements which are not divisible by 2 onclick of change button
+
+          function App(){
+          // return<Card/>;
+          const [val,setVal] = useState([1,2,3,4,5,6,7,8]);
+          return (
+            <div>
+              <div><h1>{val}</h1></div>
+              <div><button className="p-[2px] rounded border-1" onClick={()=>setVal(()=>{
+                return val.filter((item,index)=>item%2==0)
+              })}>change</button></div>
+            </div>
+          )
+            
+        }
+
+        export default App;
+}
+
+eg 7:{//code to return new array of object on click of change button.
+          function App() {
+          const [val, setVal] = useState([{ name: "aditi", age: 23 }, { name: "shubhanshu", age: 23 }, { name: "panditajhar", age: 2325 }]);
+          return (
+            <div>
+              {val.map((item) => (
+                <div>
+                  <h1>{item.name}</h1>
+                  <h2>{item.age}</h2>
+                </div>
+              ))}
+              <div><button className="p-[2px] rounded border-1" onClick={() => setVal(() => {
+                return val.map((item) => item.name=="panditajhar"? ({name:"panditajhar", age:2225}):item)
+              })}>change</button></div>
+            </div>
+          )
+
+        }
+
+        export default App;``
+}
+
+
+evoluated expression
+<h1>{item.name}//ye ek evoluated expression hai yaha pe hum sirf processed data ko pass karte hai na ki ek expression if else wagera kyu end of the day ye ek object me convert hota hai to har cize ka ek syntax hota hai</h1>

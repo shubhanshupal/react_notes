@@ -1,0 +1,572 @@
+Lacture 1 
+-----------------
+
+
+JS the language..//code likhna sikhna, main features.{
+
+    JS = language
+    developed in 20 days by (Brendan Eich)
+
+    ECMA Script= the community who manage the Language(JS)
+    (naiE chize lana purini hatana, Karab chizo ko sudhaarna)
+
+    JS have 2 parts ES5(old version) means (ES 5 and before) and ES6(new version) means (ES6 and after).
+
+    ..var(it is a part of ES5)
+    ..let(it is a part of ES6)
+
+    discuss latter.....
+}
+
+JS the DOM..//code likhkar cheejein banana seekhna
+
+
+..basics- file connect karenge and load karenge script ko{
+
+    script.js file banyenge HTML document me body tag end ke uper script tag ke andar src me file ki location JS file ki location de denge..
+    Or HTML file ko browser me load karenge to vo automatically browser me (load) hojayega HTMl ke through..
+}
+
+..basics of code execution{
+    JS code (execution) be like line by line...
+}
+
+..grammer and understanding of errors{
+    //kaha ho bhai chalo ghar //this sentence is grammatically correct..
+    //ho ghar chlao kaha bhai //and this is not..
+
+    so like wise in the JS or any other programming language they have its own syntax and we have to write the code in proper syntax other wise it will throw an error..
+}
+
+.. how to find an error{
+    if you pretending this output will showing on the display, Actually it is not so then you have to check the (console).. which is actually inside the browser..
+}
+
+..inbuilt features of browser- Console, Alert, Prompt{
+    (Web browser context API) this is something through which we can use browsers inbuilt features with the help of JS- in depth we will study latter..
+}
+
+-------------------------------------------------------------
+
+...console{
+    it have three main features
+
+    1.console.log(){
+        anything we have to print on the console we have to use console.log("whatever you have to print")
+        
+        Remember one thing if you write code, Any word from the Code is without Double quotes("") is get searched in the JS documentation and if that word 	is not present in the language then it will through an error..
+        
+        make sure if anything from your code is not a keyword or identity then you have to put inside single or Double quotes('here' or "here") 
+        
+        keyword{
+            predefined word or word which comes with JS the language is called keywords..
+        }
+
+        identity{
+            the word which we create by using predefined keywords for identification or for latter use is called identity..
+        }
+    }
+    2.console.warn(){
+        it will also work same as console.log() but it will print in the form of warning with exclamations mark and yellow color..
+    }
+    3.console.error(){
+        it will also work same as console.log() but it will print in the form of error with (x) mark and red color..
+    }
+}
+..alert(){
+    this will print a message inside the box (we can use it for display an warning or an error)
+    //here we will just display!
+}
+..prompt(){
+    this will print a message with input box inside the box (we can use it for display an warning or an error and get a message or something..)
+    //here we will display a message with input box through that user can enter something on it!
+    
+    and we can store that user input and can use it whatever or whenever we want..
+}
+----------------------------------------------------------
+
+
+
+Lacture 2
+-----------
+
+..Variables and Constants{
+    har programming language me hum data se deal karte hai, or vo data alag alag type ka bhi ho sakta hai, ab aisa data jisse hamein deal Karna hai usse save to karna padega na, to wo data save karne ke liye hume koi saving space chahiye jaha par ham uss data ko save kar sake or save karne ke liye unhe kuchh naam bhi dena padega and isiliye hamein variables and Constants banana padte hai taaki data save hojaye and unka koi naam bhi ho taaki baad mein unhe hum access kar paye..
+
+    Variables{
+        variables me data store hota hai and change hota hai..
+
+        var (identifier)= (data);
+        var age = 22;
+    }
+    Constants{
+        constants me data store to hota hai par modify nahi hota hai..
+
+        const (identifier)= (data) ;
+        const age = 22;// we cant modify this latter
+    }
+
+    note- JS browser me memory lete hai and browser RAM pe chalta hai to technically dono RAM par chalte hai ya fir space lete hai..
+
+    JS jo storage space browser pe lete hai usko hum (heap memory) bolte hai..
+}
+
+-------------------------------------------------------------
+
+compiler and interpreter{
+    JS language English words use karta hai, computers english nahi samjhte, wo samjhte hai 0 and 1 jisko current flow and current bypass bhi kah skte hain,and hum chaahte hai, hum english mein likhke computer se baat karle, to ham ek translator lagaayenge jo ki hamara code english mein lega and usse 0 and 1 mein convert kr dega.
+
+    Translator = compiler and interpreter
+    they both converts English code into machine code.
+
+
+    Compiler VS interpreter{
+        compiler slower conversion karta hai slowly convert karta hai machine code mein par uska execution fast hota hai.. kyuki vo direct convert kar raha hai machine code me or computer wahi samjhta hai..
+
+        interpreter faster conversion karta hai english code ko byte code me jo ki wapas machine code me convert hota hai isliye iska execution slow hota hai as compaire to compiler..
+    }
+
+    Note:- JS Interpreter language hai...
+
+    JIT(Just In Time) Compiler- it is developed by google and can be used by browser for compilation of JavaScript
+
+    Ye interpreter ki shuruaati taakat use karta hai and compiler ki running taakat use karta hai.. 
+
+}
+
+-------------------------------------------------------------
+
+..Window{
+    There are many features which are frequently used in JS and they are not the part of JS, They are not the part of JS the language but they are available in the browser, and when you use them in js they are called from the browser and not from JS 
+
+    as we earlier studied about console.log(), alert(),prompt() these all are not a part of JS the language we are borrow from the browser for use..
+
+    Window ek bucket samjh lo jisme saari wo cheeje available hai jo browser deta hai js mein use karne ke liye kyuki wo saari cheejein JS ka part nahi balki browser ka part hai which is available to use in JS, we can also say that they are provided by browser to use in JS, all these features which are made available via browser are put inside window..
+}
+
+------------------------------------------------------------
+
+Lacture 3
+----------
+
+..Types{
+    Types matlab data ke roop,
+    Data bohot prakar ke hai or prakar prakar ke data,data ke roop kehlate hai... 
+
+    somu - string
+    34 - number
+    23.4 - float// point wali value
+    a - character
+    true/false - boolean
+
+    sdfasdfa223423sfadsf333* - string// we have to put it inside the single or double qoutes other wise error..
+
+    -:There are basically Two types of datatype in JS..:-
+
+    1 premitive Datatypes.{
+        these are the type of data when we copy it, then it's actual value will pass to the copy variable and when we modify it, it will not get reflected in the original variable's value...
+
+    eg.
+        let a = 3;
+        let b = a;
+        b = b + 4;
+        console.log(b)//output:-7
+        console.log(a)//output:-3;
+
+    number, bigInt, string, Boolean, null, undefined, symbol, 
+    } 
+    2 Refernce Datatypes.{
+        These are the type of data when we copy it, Then Apart from actual value it's Reference will pass to the copy variable.. so when we modify it, It will get reflected in the original variable's value too..
+
+        let arr = [1,2,3,4,5,6];
+        let arr2 = arr;
+        arr2.pop();
+        console.log(arr2);//output 1,2,3,4,5
+        console.log(arr1);//output 1,2,3,4,5 (as we see here data get modified)
+
+        note :- value having these brackets ([array] (functions) {object})  are 
+        Refernce datatype..
+
+
+        if we want to copy actual value of a Reference datatype then there are many ways, we can do it, For now we are going to use (spread operator(...))
+
+        syntax:- let name_of_data = {...//copying variable} | [...//copying variable] | (...//copying variable)
+
+        eg.
+        let arr = [1,2,3,4,5];
+        let arr2 = [...arr];
+        let arr2.pop();
+        console.log(arr2); //output: 1,2,3,4
+        console.log(arr); //output: 1,2,3,4,5 
+
+        [array],{object},(function)
+
+    }
+}
+------------------------------------------------------------
+
+..conditionals{
+
+    Jab bhi apko program mein decision lena ho, ki aage ka execution kaisa ho, To waha par conditionals ka use hota hai like..
+    (if, else, else if, ternary operator, switch case..)..
+
+    eg.
+    if(condition){
+        if(isme true or false aata hai)
+    }
+
+    if(condition//true|false){
+        ye tab chalega jab condition true rahegiE..
+    }
+    else{
+        ye condition k false hone pe hi chalege..
+        isse banaya hi jata hai jab condition false ho tab else block ka code chale..
+    }
+
+    ..exceptional case if(18) how we can know this is a true or false so for that there is one concept is present called truthy and falsy values.
+
+    Har values ko true ya false banaya jaa sakt hai, ki wo value ka type kya hai, agar wo value, truthy hai to true banegi and falsy hai to false banegi.
+
+    how we can know the value is truthy or falsy ?..{
+        apart from (null, undefined, NaN, 0, "", '', document.all, false) all are truthy values...
+    }
+} 
+-------------------------------------------------------------
+
+..Loops {
+    kisi bhi chiz ka baar baar repeat hona ek condition tak or jab tak vo condition false nahi hojati..
+
+    Loop = repeatation..
+
+    ..types of loop{
+        1.for - (main){
+            ..syntex: for(start; end; change){
+                
+            }
+            ..eg:
+            //1-10
+              for(var i=1; i<11; i++){
+
+              }
+
+            //25-50
+              for(var i=25; i<51; i++){
+
+              }
+
+            //35-40
+              for(var i=35; i<41; i++){
+
+              }
+
+            //20-4
+              for(var i=20; i>3; i--){
+
+              }
+              
+            //5-1
+              for(var i=5; i>0; i--){
+
+              }
+        }
+
+
+        2.while - (main){
+            ..syntax:-
+              while(end){
+                change;
+              }
+            ..eg
+            //1-10
+            var i=1;
+              while(i<11){
+                i++;
+              }
+
+            //20-30
+            var i=20;
+              while(i<31){
+                i++;
+              }
+
+            //32-45
+            var i=32;
+              while(i<46){
+                i++;
+              }
+
+            //45-32
+            var i=45;
+              while(i>31){
+                i--;
+              }
+
+            //12-1
+            var i=12;
+              while(i>0){
+                i--;
+              }
+        }
+
+        3.foreach - (main)
+        4.do-while - (study latter)
+        5.forin - (study latter)
+        6.forof - (study latter)
+
+        ..Glory with loops{
+            try to create basic loop structure..
+            //try to conquer basic loop structures ranging from one num to another..
+            //1-10
+            //2-12
+            //34-50
+            //90-75
+            //5-0
+        }
+    }
+}
+-------------------------------------------------------------
+
+Lacture 4
+-----------
+
+..Functions{
+    It is a group of code which is going to be execute whenever it needs, By just calling it..
+
+    we can call a function by its name..
+
+    koi aisa code jo humko baar baar use karna ho, ya fir koi aisa code jisko turant na chalana ho, par kabhi chalana ho usse function me daal sakte hai.
+
+    we define a function to store a code which will repeat many times and Or to be use in the future..
+
+    note:- function never runs automatically, We have to call it to run or execute..
+
+    JS mein function normal programming language jaise nahi hai, iska matlb hai, yaha par js mein, function banane ke liye (type) nahi batana padta bas humko function keyword likhna padega and ham usey koi naam deke bana sakte hai
+
+    //indepth - js mein function first clsss functions ka darja diya gaya hai, jiska matlab hai, ki JS me functions ko value/variable ki tarah treat kiya jaa sakta hai.
+
+    syntex:-
+    function function_name(~parameter){
+
+    }
+    
+    function add(no1, no2){
+        console.log(no1+no2);
+        //this code will run when it get called...
+    }
+
+    add(3,4);//function calling..
+
+    ..why we need{
+        to reuse code and to wrap the code which we want to run in the future at some point of time..
+    }
+
+    ..how to use{
+        function abcd(){//your code}
+    }
+
+
+    ..JavaScript have 2 parts..
+    1.ES5{
+        it have 3 function types
+        1.Fuction Statement{
+            function abcd(){
+                //this is function statement
+            }
+        }
+
+        2.Function Expressions{
+            var abc = function(){
+                //this is function expressions
+            }
+        }
+
+        3.Anonymous function{
+            function(){
+                //function not having name is called Anonymous function.
+            }
+        }
+    }
+    2.ES6{
+        it have 1 function type but, we can write it in 3 ways..
+        Fat arrow function{
+            syntx:-
+            (fat)=>(arrow){(function)};
+
+            1.Basic Fat Arrow Function{
+                var func = ()=>{
+                    //code to be execute..
+                }
+
+                funct();
+            }
+
+            2.Fat arrow with one parameter{
+                var func = (ab)//iske fat ko hum hata bhi sakte hai, or sirf ye isi pe kaam karega kyuki ye single parameter hai//=>{}
+                var func2 = ab=>{
+                    console.log(ab+5);//output=50
+                }
+
+                func2(45);//function calling
+            }
+
+            3.Fat arrow with implicit return{
+                var func3=()=>"abcd"//yahape kuch bhi likhenge to retun hojayega.
+                jaise true, false, number, string, symbol anything..
+
+                var func3=(ab)=>ab;
+                func3(5);
+            }
+        }
+    }
+}
+
+..Return in function{
+    //return ka matlab hua, jaha par bhi return lagega uske aage jo bhi likhenge wo jayega jaha par function call hua tha, return functions ke andar lagta hai..
+
+    function abcd(){
+        return 12;
+    }
+    abcd();//yahi pe vo return ho ke aayega.. 
+
+    note- agar hum return keyword ke baad kuch nahi likhte hai to undefined return hoga..
+
+    note2- JS me jo function kuch bhi return nahi kar raha hota hai vo bhi undefined return karta hai..
+}
+
+-------------------------------------------------------------
+
+Lacture 5
+---------
+
+..Lets discuss Undefined, Not defined, Null
+
+Undefined{
+    //it is a value
+    //ye value tab di jaati hai jab variable ko koi value naa mili ho, iska matlab hai, Ye ek garbage value ki tarah treat ki jaati hai, hum isey default value bhi kah sakte hai..
+
+    var a;//when we print this then we get an value which is (undefined).
+    var a= 23;//here we get 23 because 23 is assigned here..
+}
+
+not defined{
+    //it is a error 
+    //Koi particular element/identity ko use karna without it's declaration gives an error, and that error is (not defined error)
+
+    console.log(a)//this a is never declared so it will give an error beacuse in JS anything without single or double qoutes get searched in JS documentation and it will not going to find so it will give an (not defined error)..
+}
+
+Null{
+    //It is also a value.
+    //kisi chiz ko find out karna or vo na mil pana null hai..
+    //This is a value which resolve like, not found.
+    //null is received when something is not found.
+}
+-------------------------------------------------------------
+
+..arrays{
+    array matlab jab bhi humko ek ya ek se jaada value ek saath rakhni ho tab hum array ka use karte hai..
+    Array ek data structure hai jaha pe hum ek ya ek se jada values ko ek saath rakh sakte hai..
+
+    var user1 = "somu";
+    var user2 = "somuya";
+    var user3 = "somya";
+    var user4 = "somi";
+    var user5 = "sonu";
+    var user6 = "somnath";
+    var user7 = "somnag";
+
+    //we can short this out through array..
+
+    var user=["somu","somuya","somya","somi","sonu","somnath","somnag"];
+
+    Note- we cant use {this} or (this) [insted] of this because it's a syntax
+
+    Here we start counting value from 0..and go on..
+
+    console.log(user[0]);// output:somu
+    console.log(user[7]);// output:undefined
+    console.log(user[4]);// output:sonu
+    console.log(user[500]);// output:undefined
+
+    //how 
+    var arr =[1,2,3,4,function(){},[]];
+    //accessing
+    arr[3];
+
+    //why
+    //a lot of times the data is in the shape of more than one member, to contain all data all together, to save it in an array.
+}
+
+-------------------------------------------------------------
+
+..loops with arrays{
+
+    var arra = [1,2,3,4,5,6]
+
+    we have to learn
+    ------------------
+
+    //how to loop an array
+    arr.forEach(function(val){}){
+        iska mtlab hai array ke har ek ke liye function chalao or val me us value ko lao..
+        or val variable ke jaisa treat kiya jata hai yaha ham kuch bhi likh sakte hai val ki jagha..
+    }
+    arr.forEach(function(val){})
+    arr.forEach(function(val){})
+    arr.forEach(function(val){})
+    arr.forEach(function(val){})
+    arr.forEach(function(val){})
+    arr.forEach(function(val){})
+    arr.forEach(function(val){})
+    arr.forEach(function(val){})
+    arr.forEach(function(val){})
+
+    //how to loop an array and do something with each element
+    arr.forEach(function(val){
+        console.log(val + 2);//output:- 3,4,5,6,7,8,
+    })
+}
+-------------------------------------------------------------
+
+//objects{
+    //what is
+      object is a way to store a single identity's details at one place...
+      object ek tareeka hai jisse ki hum ek identity ke details ko ek saath rakh sakte hai..
+
+      ek seher me sare somu isse store karenge array pe..
+      (kai sare logo ki data = array)
+
+      par unme se ek somu ki sari details ki baat karenge to object pe..
+      (ek aadmi ka kai sara data = object)
+
+    ..There is the two main ways to create an object{
+        var obj ={};
+        var obj2 = new Object();
+        
+        eg.
+        var person ={
+            name:"Shubhanshu Pal",
+            age: 21,
+            profession:"coding",
+            dedicated:ture
+        };
+        //we have to mention keys for each value we are storing..
+        here name, age, profession, dedicated, all are keys..
+
+        //accessing
+        console.log(person.name)//output: Shubhanshu Pal
+    }
+
+    when and why{
+        To save a lot of details all together at one place we use objects..
+    }
+
+}
+-------------------------------------------------------------
+//synchronous code main code hamesha line by line chalta hai.
+//async code line by line nahi chalta, sara code ek saath shuru kar diya jata hai and jo pehle complete hojaaye uska answer dediya jata hai..
+
+JS synchronous ka code processing and execution main stack me hota hai.
+or Asynchronous ke code ka processing side stack me hota hai par code ka execution main stack me hi hota hai.
+
+agar koi code main stack me processing or execution me laga hai to jab tak vo complete nahi hojata tab tak side stack se process data main stack me transfer nahi hoga..

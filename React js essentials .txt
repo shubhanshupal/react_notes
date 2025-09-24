@@ -1,0 +1,191 @@
+react JS essentials
+
+Array:- JS me me array multiple type ki value store karta hai.
+	
+	--> Mutable and Immutable
+	      React js main humko ek state naam ki cheej milegi usko hum mutate nahi kar sakte matlab directly uski value hata ya jod nahi sakte.
+		  
+		  Humme kisi state ki value agar change karni hai to pehle hume uski copy banani padegi spread operator ka use kar ke,(taki uski value copy ho, na ki reference) or phir wapas usko state me daal denge.
+		  
+		  eg.
+		      var state = {name:"shubhanshu", age = "22"};
+			  var copy ={...state};
+			  copy.age = "23";
+			  var state = copy;
+			  
+			  console.log(state); // name:shubhanshu, age:23
+			  
+			  
+			  
+	--> Destructuring
+	      It is basically a creation of shortcut or we can say that extracting a values from objects or arrays and assign to variable in a cleaner and more readable way.(value ko array or object se extract kar ke readable tarike se new variable me store karna).
+		
+		  eg. (Object)
+		  1). var friend ={name:"pandit",gf:{class_wise:{nine:1, ten:2, eleven:4, twelve:3}}};
+			 
+			 console.log(friend.gf.class_wise.10); //to short this out we will create one variable and assign this value extracting key into new variable.
+			 
+			 var{twelve}= friend.gf.class_wise;
+			 
+		  eg. (Array)
+		  2). var friend = [12,function(){},18, "stringg"]
+		      
+			  console.log(friend[0]);//12
+			  
+			  var[first,,third,fourth] = friend
+			  
+			  console.log(first);//12
+			  console.log(third);// 18
+			  console.log(fourth);//stringg
+			  
+			  
+	--> Import and Export
+	      
+		  --> Components:- component matlab page ka alag alag hissa jo ki alag alag file me banta hai jaise 'navabar', 'sidebar', 'cart', 
+		  
+		  To jab humko in component ko ek saath jodna hota hai tb dikkat aati hai, Us dikkat ko solve karne ke liye use kiya jata hai Import and Export ka.
+		  
+		  
+		  navbar- export
+		  
+		  sidebar- export
+		  
+		  cart - export
+		  
+		  main - import navbar, sidebar, cart (or hum main file me import kar lete hai sare component ko.)
+		  
+		  
+		  eg. Export file{
+		  
+		        default{
+				
+				  1) function navbar(){
+					   //function body
+					 }
+					 
+				    export default navbar; // this default should be only one in entire export page.
+				}
+				
+                named export{// basically it is used to export multiple components from one single file.
+				
+				   2) export function cart(){
+					   //function body
+					 }
+					 
+					 export function sidebar(){
+					   //function body
+					 }
+				}				
+					 
+				  
+		      }
+			  
+			  main file where we have to import the exported function{
+			       
+				   1) import navbar from "component file name | ./script.js"
+				   2) import {cart,sidebar} from "component file name | ./script2.js"//  
+			  
+			  }
+			  
+			  
+	--> Arrow Function{
+			
+			1) fat arrow function{ // ye new type ke function js ke basically comes under es6
+			eg.
+ 				const demo = ()=>{
+					//body
+				}
+			}
+			
+			2) fat arrow function with one parameter{
+			
+			eg1.
+				const demo =(val)=>{
+					//body
+				} 
+			
+			
+			eg2.
+				const demo = val=>{ //we can skip the fat if we have single parameter.
+					//body
+				} 
+			}
+			
+			3) fat arrow function with implicit return{
+				
+			eg1.
+			   const demo =()=> 12// Jab hum directly arrow ke baad kuch be likh dete hai to vo return hojata hai.
+			   
+			   console.log(demo()+1); //we will get 13 here
+			
+			
+			eg2.
+				const demo =()=> ({name:'somu',age:'23'})// Jab hum ko implicitly object return karana hota hai tab compiler or interpreter object ke curly brackets ko function ki body samjh lete hai. isliye hum object ko perenthesis ke andar pass karte hai. 
+			   
+			   console.log(demo()); //we will get {name:'somu',age:'23'}
+			}
+				
+			
+		}
+		
+	--> map or filter {
+		-> Ye dono ka kaam hai array pe kuch perform karna and ek naya array return karna.
+		
+		map{ 
+		 -> Har element me kuch karo or new array me rakho.
+		 
+		eg1.
+		 arr=[1,2,3,4,5,6,7];
+		 
+		 var ans = arr.map(function(val){// es5 method
+			return val*2;
+		 });
+		 
+		 console.log(ans);//2,4,6,8,10,12,14
+		 
+		eg2.
+		 var ans = arr.map(val=>val*2); // es6 method
+		 console.log(ans);//2,4,6,8,10,12,14
+		}
+		
+		eg3. Adding +1 in each element of a state.
+		 var state = [1,2,3,4,5];
+		 var ans = state.map(elem=>elem+1);// jaise humne dekha the state ki value react me directly change nahi kar sakte or humko useke har element me +1 karna hai so we can change like that.
+		
+		 state = ans;
+		 console.log(state);//2,3,4,5,6
+		 
+		eg4. Adding +5 to an element which are greater than 5 of a state.
+		 var state =[2,3,4,5,6,7,8,9];
+		 var ans = state.map(elem=> elem>5 ? elem+5 : elem);
+		 state = ans;
+		 
+		 console.log(state);//2,3,4,5,11,12,13,14
+		 
+		 //map filter main ek hi fark hai, map saare bande lautata hai matlab ki count kam nahi hoga, filter bando ko kam kar sakta hai.
+		 
+		 // jab array me se element kam nahi karna ho to map use hota hai
+		 
+		 // jab array me se element kam karna ho to filter use hoat hai
+		 
+		 
+		filter{
+		 -> Her element me se specific true condition wale element ko hi new array me store karega.
+		 
+		 eg1. humko array se greater than 4 wale element ko store karn hai array me.
+		 
+		 var arr = [1,2,3,4,5,6,7,8,9,10,];
+		 
+		 var ans = arr.filter(elem => elem>4);
+		 
+		 arr= ans
+		 
+		 console.log(arr);//[5,6,7,8,9,10]
+		
+		}
+		
+	}
+
+
+
+	
